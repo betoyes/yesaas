@@ -9,35 +9,11 @@ import { motion, AnimatePresence } from "framer-motion";
 // Use the new sophisticated, calm abstract assets
 import heroIcon from "@assets/generated_images/tactile_ui_element_icon_3d_render.png"; 
 
-// Professional Images for Slideshow
-import dancerImg from "@assets/stock_images/male_tango_dancer_pr_c002dbd1.jpg";
-import lawyerImg from "@assets/stock_images/female_lawyer_profes_92635eeb.jpg";
-import teacherImg from "@assets/stock_images/male_teacher_holding_26b0e49e.jpg";
-import singerImg from "@assets/stock_images/female_singer_perfor_bc6899cf.jpg";
-import designerImg from "@assets/stock_images/male_graphic_designe_ed3de566.jpg";
-import filmmakerImg from "@assets/stock_images/female_filmmaker_hol_743959aa.jpg";
-import engineerImg from "@assets/stock_images/male_civil_engineer__e6bc9e8b.jpg";
-
-const professionals = [
-  { id: 1, image: dancerImg, label: "Dançarino" },
-  { id: 2, image: lawyerImg, label: "Advogada" },
-  { id: 3, image: teacherImg, label: "Professor" },
-  { id: 4, image: singerImg, label: "Cantora" },
-  { id: 5, image: designerImg, label: "Designer" },
-  { id: 6, image: filmmakerImg, label: "Videomaker" },
-  { id: 7, image: engineerImg, label: "Engenheiro" },
-];
+// Using the provided singer image as main background
+import singerBg from "@assets/cantor_1766896799345.png";
 
 export default function LandingPage() {
-  const [currentProfIndex, setCurrentProfIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentProfIndex((prev) => (prev + 1) % professionals.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
+  
   return (
     <div className="min-h-screen bg-[#FDFDFD] font-sans text-neutral-900 selection:bg-stone-200 selection:text-black">
       
@@ -79,9 +55,15 @@ export default function LandingPage() {
         {/* Top Row Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 h-auto lg:h-[650px]">
           
-          {/* Main Hero Card (Large Calm) */}
+          {/* Main Hero Card (Large - Now with Singer Background) */}
           <div className="lg:col-span-8 bg-[#F4F4F2] rounded-[48px] p-10 md:p-16 relative overflow-hidden flex flex-col justify-between group shadow-[inset_0_0_100px_rgba(0,0,0,0.02)] border border-white/50">
             
+            {/* Background Image - Absolute Cover */}
+            <div className="absolute inset-0 z-0">
+               <img src={singerBg} className="w-full h-full object-cover" alt="Singer background" />
+               <div className="absolute inset-0 bg-black/10 mix-blend-multiply" /> {/* Subtle overlay for better contrast if needed, though pure red is requested */}
+            </div>
+
             {/* Hero Text */}
             <div className="relative z-20 max-w-xl mt-auto">
               <motion.div 
@@ -89,71 +71,37 @@ export default function LandingPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 backdrop-blur-sm border border-white/40 mb-8">
-                   <Sparkles className="h-3 w-3 text-neutral-400" />
-                   <span className="text-[10px] font-medium uppercase tracking-widest text-neutral-500">Design System v2.0</span>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md border border-white/40 mb-8">
+                   <Sparkles className="h-3 w-3 text-white" />
+                   <span className="text-[10px] font-medium uppercase tracking-widest text-white">Design System v2.0</span>
                 </div>
 
-                <h1 className="text-5xl md:text-7xl font-display font-semibold leading-[0.95] tracking-tight mb-8 text-neutral-900">
+                <h1 className="text-5xl md:text-7xl font-display font-semibold leading-[0.95] tracking-tight mb-8 text-white drop-shadow-sm">
                   Craft your <br />
                   digital presence <br />
-                  <span className="text-neutral-400">with purpose.</span>
+                  <span className="text-white/80">with purpose.</span>
                 </h1>
                 
-                <p className="text-lg text-neutral-500 max-w-sm font-light leading-relaxed mb-10">
+                <p className="text-lg text-white/90 max-w-sm font-light leading-relaxed mb-10 drop-shadow-sm">
                   Uma plataforma para profissionais que valorizam a estética e a funcionalidade. Crie seu mini-site em minutos.
                 </p>
 
                 <div className="flex gap-4">
                   <Link href="/builder">
-                    <Button size="lg" className="rounded-full h-14 px-8 bg-neutral-900 text-white hover:bg-neutral-800 text-base shadow-xl shadow-neutral-900/10 group-hover:scale-105 transition-transform duration-300">
+                    <Button size="lg" className="rounded-full h-14 px-8 bg-white text-black hover:bg-white/90 text-base shadow-xl shadow-black/10 group-hover:scale-105 transition-transform duration-300">
                       Criar Perfil <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </Link>
-                  <Button variant="outline" size="lg" className="rounded-full h-14 px-8 border-neutral-200 hover:bg-white text-base bg-transparent">
+                  <Button variant="outline" size="lg" className="rounded-full h-14 px-8 border-white/40 text-white hover:bg-white/10 text-base bg-transparent">
                     Ver Demo
                   </Button>
                 </div>
               </motion.div>
             </div>
 
-            {/* Slideshow Container */}
-            <div className="absolute right-0 bottom-0 w-[60%] h-[90%] md:w-[50%] md:h-[100%] z-10 pointer-events-none">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentProfIndex}
-                  initial={{ opacity: 0, x: 50, scale: 0.95 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: -20, scale: 1.05 }}
-                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute bottom-0 right-[-5%] w-full h-full flex items-end justify-center"
-                >
-                  {/* Image with multiply blend mode to hide white background */}
-                  <img 
-                    src={professionals[currentProfIndex].image} 
-                    alt={professionals[currentProfIndex].label}
-                    className="h-full w-auto max-w-none object-contain object-bottom mix-blend-multiply opacity-90 grayscale-[10%] contrast-110"
-                  />
-                  
-                  {/* Floating Label for Profession */}
-                  <motion.div 
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.3 }}
-                    className="absolute bottom-12 right-12 md:right-32 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full shadow-lg border border-white/40"
-                  >
-                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-800">
-                      {professionals[currentProfIndex].label}
-                    </span>
-                  </motion.div>
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-
              {/* Floating Glass Card - Lead Notification */}
             <motion.div 
-              className="absolute top-12 right-12 z-30 bg-white/40 backdrop-blur-xl border border-white/50 p-5 rounded-3xl flex items-center gap-4 w-auto shadow-[0_20px_40px_-10px_rgba(0,0,0,0.05)]"
+              className="absolute top-12 right-12 z-30 bg-white/20 backdrop-blur-xl border border-white/30 p-5 rounded-3xl flex items-center gap-4 w-auto shadow-[0_20px_40px_-10px_rgba(0,0,0,0.2)]"
               initial={{ y: -20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.8, duration: 0.5 }}
@@ -162,10 +110,10 @@ export default function LandingPage() {
                  <img src={heroIcon} className="w-8 h-8 object-contain" alt="Icon" />
               </div>
               <div className="min-w-[140px]">
-                <p className="text-xs font-bold text-neutral-800">New Client</p>
+                <p className="text-xs font-bold text-white">New Client</p>
                 <div className="flex items-center gap-1.5 mt-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
-                  <p className="text-[10px] text-neutral-500 font-medium">Active 2m ago</p>
+                  <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
+                  <p className="text-[10px] text-white/80 font-medium">Active 2m ago</p>
                 </div>
               </div>
             </motion.div>
