@@ -106,9 +106,7 @@ export default function LandingPage() {
               </div>
               <div className="min-w-[140px]">
                 <p className="text-xs font-bold text-white">RAFAEL SANTOS</p>
-                <div className="flex items-center gap-1.5 mt-1">
-                  <p className="text-white/80 text-[16px] font-bold">CANTOR</p>
-                </div>
+                <p className="text-white/80 text-[16px] font-bold mt-1">CANTOR</p>
               </div>
             </motion.div>
           </div>
