@@ -1,18 +1,43 @@
 
+import { useState, useEffect } from "react";
 import { Switch, Route, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play, Search, User, Check, Globe, Sparkles } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 // Use the new sophisticated, calm abstract assets
-import heroMain from "@assets/generated_images/minimalist_abstract_3d_shapes_glass_and_matte_textures.png"; 
 import heroIcon from "@assets/generated_images/tactile_ui_element_icon_3d_render.png"; 
 
-// Using stock photos for "realism" in small cards, but desaturated or styled via CSS
-import avatar1 from "@assets/stock_images/professional_man_wor_0ddd9f97.jpg";
+// Professional Images for Slideshow
+import dancerImg from "@assets/stock_images/male_tango_dancer_pr_c002dbd1.jpg";
+import lawyerImg from "@assets/stock_images/female_lawyer_profes_92635eeb.jpg";
+import teacherImg from "@assets/stock_images/male_teacher_holding_26b0e49e.jpg";
+import singerImg from "@assets/stock_images/female_singer_perfor_bc6899cf.jpg";
+import designerImg from "@assets/stock_images/male_graphic_designe_ed3de566.jpg";
+import filmmakerImg from "@assets/stock_images/female_filmmaker_hol_743959aa.jpg";
+import engineerImg from "@assets/stock_images/male_civil_engineer__e6bc9e8b.jpg";
+
+const professionals = [
+  { id: 1, image: dancerImg, label: "Dançarino" },
+  { id: 2, image: lawyerImg, label: "Advogada" },
+  { id: 3, image: teacherImg, label: "Professor" },
+  { id: 4, image: singerImg, label: "Cantora" },
+  { id: 5, image: designerImg, label: "Designer" },
+  { id: 6, image: filmmakerImg, label: "Videomaker" },
+  { id: 7, image: engineerImg, label: "Engenheiro" },
+];
 
 export default function LandingPage() {
+  const [currentProfIndex, setCurrentProfIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentProfIndex((prev) => (prev + 1) % professionals.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#FDFDFD] font-sans text-neutral-900 selection:bg-stone-200 selection:text-black">
       
@@ -58,7 +83,7 @@ export default function LandingPage() {
           <div className="lg:col-span-8 bg-[#F4F4F2] rounded-[48px] p-10 md:p-16 relative overflow-hidden flex flex-col justify-between group shadow-[inset_0_0_100px_rgba(0,0,0,0.02)] border border-white/50">
             
             {/* Hero Text */}
-            <div className="relative z-10 max-w-xl mt-auto">
+            <div className="relative z-20 max-w-xl mt-auto">
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -92,23 +117,43 @@ export default function LandingPage() {
               </motion.div>
             </div>
 
-            {/* Hero Image (Abstract 3D) */}
-            <motion.div 
-              className="absolute right-[-15%] top-[10%] w-[90%] h-[120%] z-0 pointer-events-none mix-blend-multiply opacity-90"
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 0.9, scale: 1 }}
-              transition={{ duration: 1, delay: 0.2 }}
-            >
-              <img 
-                src={heroMain} 
-                alt="Abstract Form" 
-                className="w-full h-full object-contain"
-              />
-            </motion.div>
+            {/* Slideshow Container */}
+            <div className="absolute right-0 bottom-0 w-[60%] h-[90%] md:w-[50%] md:h-[100%] z-10 pointer-events-none">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentProfIndex}
+                  initial={{ opacity: 0, x: 50, scale: 0.95 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -20, scale: 1.05 }}
+                  transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                  className="absolute bottom-0 right-[-5%] w-full h-full flex items-end justify-center"
+                >
+                  {/* Image with multiply blend mode to hide white background */}
+                  <img 
+                    src={professionals[currentProfIndex].image} 
+                    alt={professionals[currentProfIndex].label}
+                    className="h-full w-auto max-w-none object-contain object-bottom mix-blend-multiply opacity-90 grayscale-[10%] contrast-110"
+                  />
+                  
+                  {/* Floating Label for Profession */}
+                  <motion.div 
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="absolute bottom-12 right-12 md:right-32 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full shadow-lg border border-white/40"
+                  >
+                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-800">
+                      {professionals[currentProfIndex].label}
+                    </span>
+                  </motion.div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
 
              {/* Floating Glass Card - Lead Notification */}
             <motion.div 
-              className="absolute top-12 right-12 z-20 bg-white/40 backdrop-blur-xl border border-white/50 p-5 rounded-3xl flex items-center gap-4 w-auto shadow-[0_20px_40px_-10px_rgba(0,0,0,0.05)]"
+              className="absolute top-12 right-12 z-30 bg-white/40 backdrop-blur-xl border border-white/50 p-5 rounded-3xl flex items-center gap-4 w-auto shadow-[0_20px_40px_-10px_rgba(0,0,0,0.05)]"
               initial={{ y: -20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.8, duration: 0.5 }}
