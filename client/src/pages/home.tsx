@@ -81,7 +81,7 @@ export default function LandingPage() {
                 
                 <p className="text-lg text-white/90 max-w-md font-light leading-relaxed mb-10 drop-shadow-sm">
                   Uma plataforma para profissionais que querem transformar <br />
-                  PRESENÇA EM NEGÓCIOS.
+                  <span className="font-bold">PRESENÇA EM NEGÓCIOS.</span>
                 </p>
 
                 <div className="flex gap-4">
