@@ -100,8 +100,8 @@ export default function LandingPage() {
 
              {/* Floating Glass Card - Lead Notification */}
             <motion.div 
-              className="absolute top-12 right-12 z-30 bg-white/20 backdrop-blur-xl border border-white/30 p-5 rounded-3xl flex items-center gap-4 w-auto shadow-[0_20px_40px_-10px_rgba(0,0,0,0.2)]"
-              initial={{ y: -20, opacity: 0 }}
+              className="absolute bottom-12 right-12 z-30 bg-white/20 backdrop-blur-xl border border-white/30 p-5 rounded-3xl flex items-center gap-4 w-auto shadow-[0_20px_40px_-10px_rgba(0,0,0,0.2)]"
+              initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.8, duration: 0.5 }}
             >
@@ -109,10 +109,9 @@ export default function LandingPage() {
                  <img src={heroIcon} className="w-8 h-8 object-contain" alt="Icon" />
               </div>
               <div className="min-w-[140px]">
-                <p className="text-xs font-bold text-white">New Client</p>
+                <p className="text-xs font-bold text-white">RAFAEL SANTOS</p>
                 <div className="flex items-center gap-1.5 mt-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
-                  <p className="text-[10px] text-white/80 font-medium">Active 2m ago</p>
+                  <p className="text-[10px] text-white/80 font-medium">Cantor</p>
                 </div>
               </div>
             </motion.div>
