@@ -6,6 +6,8 @@ import { ArrowRight, Play, Search, User, Check, Globe, Sparkles } from "lucide-r
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
 
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
+
 // Use the new sophisticated, calm abstract assets
 import heroIcon from "@assets/generated_images/tactile_ui_element_icon_3d_render.png"; 
 
@@ -86,11 +88,9 @@ export default function LandingPage() {
 
                 <div className="flex gap-4">
                   <Link href="/builder">
-                    <Button size="lg" className="rounded-full h-14 px-8 bg-white text-black hover:bg-white/90 text-base shadow-xl shadow-black/10 group-hover:scale-105 transition-transform duration-300">
-                      Criar Perfil <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
+                    <InteractiveHoverButton text="Criar Perfil" />
                   </Link>
-                  <Button variant="outline" size="lg" className="rounded-full h-14 px-8 border-white/40 text-white hover:bg-white/10 text-base bg-transparent">
+                  <Button variant="outline" size="lg" className="rounded-full h-12 px-8 border-white/40 text-white hover:bg-white/10 text-base bg-transparent hover:text-white">
                     Ver Demo
                   </Button>
                 </div>
