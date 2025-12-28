@@ -75,18 +75,26 @@ export default function LandingPage() {
             <div className="relative z-10 max-w-lg mt-auto">
               <div className="w-12 h-1 bg-black mb-6" />
               <p className="text-xs font-mono mb-4 uppercase tracking-wider opacity-80 max-w-[280px]">
-                Crie sua presença digital em minutos com design de alto impacto.
+                Crie seu mini-site profissional em minutos.
               </p>
               
               <h1 className="text-4xl md:text-6xl font-display font-bold leading-[0.95] tracking-tight mb-6">
-                Every day we <br />
-                discuss the most <br />
-                interesting things
+                Sua carreira <br />
+                merece um <br />
+                novo nível
                 <span className="inline-flex items-center justify-center ml-4 align-middle bg-white rounded-full px-3 py-1 gap-2 shadow-sm">
-                  <div className="w-2 h-2 bg-black rounded-full" />
-                  <div className="w-2 h-2 bg-black rounded-full opacity-30" />
+                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                  <span className="text-xs font-sans font-medium">Online</span>
                 </span>
               </h1>
+              
+              <div className="flex gap-4 mt-8">
+                 <Link href="/builder">
+                  <Button className="rounded-full h-12 px-8 bg-black text-white hover:bg-black/80 font-bold">
+                    Criar Grátis <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                 </Link>
+              </div>
             </div>
 
             {/* Hero Image (Floating) */}
@@ -98,19 +106,17 @@ export default function LandingPage() {
               />
             </div>
 
-             {/* Floating Glass Player Card */}
+             {/* Floating Glass Player Card - Now a Lead Notification */}
             <div className="absolute bottom-12 right-12 md:right-32 z-20 bg-white/20 backdrop-blur-md border border-white/30 p-4 rounded-2xl flex items-center gap-4 w-72 shadow-xl hover:bg-white/30 transition-colors cursor-pointer">
-              <div className="h-12 w-12 rounded-lg bg-black/10 overflow-hidden shrink-0">
-                 <img src={avatar1} className="w-full h-full object-cover" alt="" />
+              <div className="h-12 w-12 rounded-lg bg-green-100 flex items-center justify-center shrink-0">
+                 <User className="h-6 w-6 text-green-700" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-semibold truncate">Episode 60</p>
-                <div className="w-full bg-black/10 h-1 mt-2 rounded-full overflow-hidden">
-                  <div className="bg-black w-1/3 h-full rounded-full" />
-                </div>
+                <p className="text-xs font-bold truncate">Novo Lead Capturado</p>
+                <p className="text-[10px] text-black/70 truncate">Marcos agendou uma consultoria</p>
               </div>
               <div className="flex gap-2">
-                 <Play className="h-4 w-4 fill-black text-black" />
+                 <div className="h-2 w-2 rounded-full bg-green-500" />
               </div>
             </div>
           </div>
@@ -129,15 +135,15 @@ export default function LandingPage() {
 
             {/* Info / Tags Card */}
             <div className="bg-white rounded-[40px] p-8 shadow-sm border border-border/40">
-              <h3 className="font-bold text-xl mb-2">Keep It!</h3>
+              <h3 className="font-bold text-xl mb-2">Para todos</h3>
               <p className="text-xs text-muted-foreground mb-6 leading-relaxed">
-                In publishing and graphic design, Lorem ipsum is a placeholder text commonly used.
+                Não importa sua área. Se você vende serviço, o ProPage funciona para você.
               </p>
 
               <div className="space-y-3">
-                <p className="text-sm font-semibold">More themes</p>
+                <p className="text-sm font-semibold">Exemplos</p>
                 <div className="flex flex-wrap gap-2">
-                  {['Culture', 'Music', 'Books', 'Movie', 'Celebrity', 'TV'].map(tag => (
+                  {['Dançarinos', 'Advogados', 'Contadores', 'Personal', 'Médicos', 'Consultores'].map(tag => (
                     <span key={tag} className="px-3 py-1.5 bg-secondary rounded-full text-[10px] font-medium uppercase tracking-wide hover:bg-secondary/70 cursor-pointer transition-colors">
                       ◆ {tag}
                     </span>
@@ -153,18 +159,18 @@ export default function LandingPage() {
         <div className="bg-[#F2F2F2] rounded-[40px] p-8 md:p-12">
           <div className="flex flex-col md:flex-row items-end justify-between gap-8 mb-12">
             <div className="max-w-md">
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Listen our <br/> best podcast</h2>
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Ferramentas <br/> essenciais</h2>
               <p className="text-xs text-muted-foreground leading-relaxed max-w-xs">
-                In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form.
+                Tudo que você precisa para capturar clientes e gerenciar seu negócio em um só lugar.
               </p>
             </div>
             
             {/* Progress Bar / Divider */}
             <div className="w-full md:w-1/2 h-[1px] bg-black/10 relative">
                <div className="absolute right-0 top-1/2 -translate-y-1/2 text-[10px] font-mono text-muted-foreground bg-[#F2F2F2] pl-2">
-                 1/03
+                 3/03
                </div>
-               <div className="absolute left-0 top-1/2 -translate-y-1/2 h-[2px] w-1/3 bg-black" />
+               <div className="absolute left-0 top-1/2 -translate-y-1/2 h-[2px] w-full bg-black" />
             </div>
           </div>
 
@@ -172,19 +178,19 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             {[
-              { ep: "Episode 60", time: "15 mins", img: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=400&h=400&fit=crop", color: "bg-blue-400" },
-              { ep: "Episode 50", time: "14 mins", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop", color: "bg-white" },
-              { ep: "Episode 70", time: "22 mins", img: "https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=400&h=400&fit=crop", color: "bg-white" }
+              { title: "SEO Automático", desc: "Apareça no Google", img: "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=400&h=400&fit=crop", color: "bg-blue-400" },
+              { title: "Gestão de Leads", desc: "CRM Integrado", img: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=400&fit=crop", color: "bg-white" },
+              { title: "Agendamento", desc: "Google & Outlook", img: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=400&h=400&fit=crop", color: "bg-white" }
             ].map((item, i) => (
-              <div key={i} className="flex items-center gap-4 group cursor-pointer">
+              <div key={i} className="flex items-center gap-4 group cursor-pointer bg-white p-4 rounded-3xl border border-black/5 hover:border-black/10 transition-colors">
                 <div className="flex-1">
-                   <h4 className="font-bold text-lg">{item.ep}</h4>
-                   <p className="text-xs text-muted-foreground">{item.time}</p>
-                   <Button size="icon" variant="ghost" className="rounded-full mt-2 h-8 w-8 border border-border/50 hover:bg-white hover:shadow-md transition-all">
-                     <Play className="h-3 w-3 fill-black" />
-                   </Button>
+                   <h4 className="font-bold text-lg leading-tight">{item.title}</h4>
+                   <p className="text-xs text-muted-foreground mt-1">{item.desc}</p>
+                   <div className="mt-4 flex items-center text-[10px] font-bold uppercase tracking-wider gap-2">
+                     Saber mais <ArrowRight className="h-3 w-3" />
+                   </div>
                 </div>
-                <div className={`w-24 h-24 md:w-32 md:h-32 rounded-[24px] overflow-hidden shadow-sm transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-2 ${item.color}`}>
+                <div className={`w-20 h-20 rounded-2xl overflow-hidden shadow-sm transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-2 ${item.color}`}>
                    <img src={item.img} className="w-full h-full object-cover mix-blend-multiply opacity-90" alt="" />
                 </div>
               </div>
