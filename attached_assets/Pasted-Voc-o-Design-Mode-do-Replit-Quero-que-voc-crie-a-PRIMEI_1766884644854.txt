@@ -1,0 +1,132 @@
+Você é o “Design Mode” do Replit. Quero que você crie a PRIMEIRA versão do front-end (MVP visual) de um SaaS que gera uma página pública de perfil profissional.
+
+DESCRIÇÃO DO APP (contexto do produto)
+Este app é um SaaS para profissionais autônomos e freelancers que trabalham sozinhos (ex.: dançarinos, advogados, contadores, consultores, artistas) e hoje dependem apenas de redes sociais. O objetivo é gerar automaticamente uma página pública profissional (tipo mini-site/landing) com SEO básico para presença no Google, além de capturar leads por formulário e permitir agendamento integrado com Google/Outlook.
+
+A página pública funciona como “cartão de visita digital” + “máquina de conversão”: mostra perfil, mídia (fotos/vídeos), credenciais e CTAs (Agendar / WhatsApp), e possui formulário para o visitante enviar um pedido. No futuro, esses leads caem em um CRM simples (pipeline) e podem receber mensagens e lembretes automáticos. Nesta primeira entrega, vamos focar só na página pública /[slug] com dados mock, visual forte, compartilhamento e QR code.
+
+IMPORTANTE SOBRE O DESIGN (sem referência/anexo)
+- NÃO vou fornecer nenhum layout de exemplo.
+- Quero que você seja CRIATIVO e proponha um layout CLEAN, MODERNO e INOVADOR.
+- Evite a “cara de SaaS padrão” que todo mundo faz hoje (cards genéricos e telas corporativas sem personalidade).
+- Traga personalidade visual, mas com elegância e simplicidade (estilo “cartão de visita premium”).
+- O design precisa ter suporte a tema: versão DARK e versão WHITE (light).
+- Crie um sistema de tema usando CSS variables/Tailwind (classes) e um toggle para alternar entre os temas (persistir no localStorage).
+
+STACK (defina e configure automaticamente no projeto):
+- Next.js 14+ (App Router) + TypeScript
+- TailwindCSS
+- Componentes simples (sem dependências pesadas). Pode usar Radix/shadcn UI apenas se você já tiver pronto no template, senão faça componentes próprios.
+
+OBJETIVO DESTA 1ª ENTREGA:
+Criar uma página pública dinâmica no caminho: /[slug]
+Ex.: /facundo-rodriguez
+Sem backend por enquanto. Use dados mock em memória (um objeto JSON) baseado no slug.
+
+LAYOUT (você cria do zero, seguindo os blocos abaixo)
+A página precisa ter:
+
+1) Header (full width)
+   - avatar pequeno à esquerda
+   - Nome grande (ex.: “Facundo Rodriguez”)
+   - Profissão pequena (ex.: “Tango dancer”)
+   - Toggle de tema (Dark/Light) no topo (ícone + tooltip)
+   - Botão de compartilhar (ícone) no canto superior direito
+
+2) Conteúdo (container central max-w)
+   - Fundo com visual premium (você escolhe: gradiente, textura leve, ruído sutil, shapes etc.)
+   - Os cards/blocos devem ter uma identidade única (pode usar glass, mas não deixe genérico)
+   - Garantir ótima legibilidade em dark e em light
+
+3) Seção Hero (grid desktop 2 colunas / mobile 1 coluna)
+   Coluna esquerda: Card “Profile Summary”
+   - Foto vertical principal (bem destacada)
+   - Nome
+   - Linha curta “São Paulo • Online”
+   - Lista de conquistas/credenciais (2–4 itens com ícones pequenos)
+   - 2 botões:
+     a) Primário: “Agendar horário”
+     b) Secundário: “WhatsApp”
+   - (Opcional) microcopy de confiança: “Responde em até 2h” / “Atendimento seg–sex”
+
+   Coluna direita: Bloco “Media Showcase”
+   - Um carrossel simples de imagens (mínimo 3)
+   - Navegação com dots e setas
+   - Imagens com lazy-load
+   - Esse bloco deve ter estética forte e moderna (você define o estilo), sem parecer “componente pronto de SaaS”
+
+4) Card de Social (logo abaixo do hero, centralizado)
+   - Ícone do Instagram + @handle
+   - Botão “Ver perfil”
+   - (Opcional) outros links pequenos: YouTube/LinkedIn (sem exagero)
+
+5) Seção inferior (grid desktop 2 colunas / mobile 1 coluna)
+   Coluna esquerda: Card “Fale comigo”
+   - Campos: Nome, Email, Mensagem (opcional)
+   - Botão “Enviar”
+   - Após enviar: mostrar toast/alert “Mensagem enviada (mock)” sem backend
+
+   Coluna direita: Card “Vídeo em destaque”
+   - Mostrar thumbnail grande com botão play (NÃO carregar iframe de YouTube direto)
+   - Ao clicar em play, abrir modal e então carregar o embed do YouTube
+   - O player e modal devem seguir o tema (dark/light) com bom contraste
+
+6) Share modal
+   - Ao clicar no botão compartilhar do Header:
+     - abrir modal com:
+       a) botão “Copiar link”
+       b) botão “Compartilhar no WhatsApp” (abre wa.me com texto + link)
+       c) QR Code do link atual (gerar no client)
+       d) botões “Baixar QR PNG” e “Baixar QR SVG” (se for muito, deixe ao menos PNG)
+
+RESPONSIVIDADE (obrigatório):
+- Desktop: grids 2 colunas como descrito
+- Mobile: 1 coluna, com CTAs (Agendar/WhatsApp) aparecendo cedo (logo após nome/foto)
+- Garanta espaçamentos, tipografia e hierarquia visual muito boas no mobile
+
+ACESSIBILIDADE:
+- Botões com aria-label, foco visível, contraste OK
+- Modal fecha com ESC e clique fora
+- Toggle de tema acessível via teclado
+
+ESTRUTURA DE ARQUIVOS (sugestão):
+- app/[slug]/page.tsx (página pública)
+- components/Header.tsx (inclui toggle + share)
+- components/ProfileCard.tsx
+- components/MediaCarousel.tsx
+- components/SocialCard.tsx
+- components/ContactForm.tsx
+- components/VideoCard.tsx
+- components/ShareModal.tsx
+- lib/mockProfiles.ts (dados fake por slug)
+- lib/theme.ts (persistência do tema)
+- lib/qr.ts (helpers de QR, se necessário)
+
+DADOS MOCK:
+Crie 2 perfis:
+1) slug: "facundo-rodriguez"
+2) slug: "ana-contadora"
+Cada um com: name, title, location, avatar, heroImage, galleryImages[3], instagramHandle, achievements[3], youtubeUrl.
+
+REGRAS DE IMPLEMENTAÇÃO (importante):
+- Não use “lorem ipsum”. Escreva textos curtos reais.
+- Evite bibliotecas pesadas. Se precisar gerar QR Code, prefira uma lib pequena e mantenha o bundle leve.
+- O carrossel pode ser um componente simples com useState e botões (sem dependência externa).
+- O modal precisa fechar com ESC e clique fora.
+- Garanta que o layout fique bonito e diferente do padrão no mobile e desktop.
+- O tema (dark/light) deve funcionar em TODOS os blocos e ser consistente.
+
+CRITÉRIOS DE ACEITE:
+- A rota /facundo-rodriguez renderiza a página completa sem erros
+- Layout clean, moderno e inovador (criado por você) — sem “cara de SaaS padrão”
+- Tema Dark e Light funcionando com toggle + persistência (localStorage)
+- Share modal funciona (copia link + gera QR)
+- Carrossel troca imagens
+- Mobile fica bonito e utilizável
+
+ENTREGUE:
+- Projeto rodando com “Run”
+- Comente no topo do page.tsx como trocar o perfil pelo slug e onde editar os mocks
+- Se houver qualquer erro de build, corrija até ficar 100% funcional
+
+Comece agora criando o projeto e implementando essa primeira versão.
