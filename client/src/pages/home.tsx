@@ -79,7 +79,10 @@ export default function LandingPage() {
                   <span className="text-white/80">É fazer negócios.</span>
                 </h1>
                 
-                <p className="text-lg text-white/90 max-w-sm font-light leading-relaxed mb-10 drop-shadow-sm">Uma plataforma para profissionais que querem transformar PRESENÇA EM NEGÓCIOS.</p>
+                <p className="text-lg text-white/90 max-w-sm font-light leading-relaxed mb-10 drop-shadow-sm">
+                  Uma plataforma para profissionais que querem transformar <br />
+                  <span className="font-semibold">PRESENÇA EM NEGÓCIOS.</span>
+                </p>
 
                 <div className="flex gap-4">
                   <Link href="/builder">
