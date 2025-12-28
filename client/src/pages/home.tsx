@@ -16,7 +16,6 @@ export default function LandingPage() {
   
   return (
     <div className="min-h-screen bg-[#FDFDFD] font-sans text-neutral-900 selection:bg-stone-200 selection:text-black">
-      
       {/* Navigation Bar - Minimal & Clean */}
       <div className="container mx-auto px-6 pt-8">
         <nav className="flex items-center justify-between bg-white/50 backdrop-blur-md rounded-full px-8 py-4 border border-white/60 shadow-[0_2px_20px_-12px_rgba(0,0,0,0.05)] sticky top-4 z-50">
@@ -48,7 +47,6 @@ export default function LandingPage() {
           </div>
         </nav>
       </div>
-
       {/* Main Content Area - Sophisticated Grid */}
       <main className="container mx-auto px-6 py-10 space-y-8">
         
@@ -111,7 +109,7 @@ export default function LandingPage() {
               <div className="min-w-[140px]">
                 <p className="text-xs font-bold text-white">RAFAEL SANTOS</p>
                 <div className="flex items-center gap-1.5 mt-1">
-                  <p className="text-[10px] text-white/80 font-medium">Cantor</p>
+                  <p className="text-white/80 text-[16px] font-bold">CANTOR</p>
                 </div>
               </div>
             </motion.div>
@@ -197,7 +195,6 @@ export default function LandingPage() {
         </div>
 
       </main>
-      
       {/* Simple Footer */}
       <footer className="container mx-auto px-6 py-12 border-t border-neutral-100 mt-12">
         <div className="flex justify-between items-center text-sm text-neutral-400">
