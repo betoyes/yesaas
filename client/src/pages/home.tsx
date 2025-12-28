@@ -77,9 +77,8 @@ export default function LandingPage() {
                 </div>
 
                 <h1 className="text-5xl md:text-7xl font-display font-semibold leading-[0.95] tracking-tight mb-8 text-white drop-shadow-sm">
-                  Craft your <br />
-                  digital presence <br />
-                  <span className="text-white/80">with purpose.</span>
+                  Presença não é aparecer. <br />
+                  <span className="text-white/80">É fazer negócios.</span>
                 </h1>
                 
                 <p className="text-lg text-white/90 max-w-sm font-light leading-relaxed mb-10 drop-shadow-sm">
