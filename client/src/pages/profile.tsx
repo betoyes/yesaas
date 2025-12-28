@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { useRoute } from "wouter";
 import { getProfile } from "@/lib/mockProfiles";
+import { useStore } from "@/store/useStore";
 import { Header } from "@/components/profile/Header";
 import { ProfileHero } from "@/components/profile/ProfileHero";
 import { SocialCard } from "@/components/profile/SocialCard";
@@ -14,18 +15,21 @@ import stockBg from "@assets/stock_images/abstract_minimal_sub_622a75e9.jpg";
 
 /**
  * PAGE: /[slug]
- * 
- * To change the profile, simply navigate to /facundo-rodriguez or /ana-contadora
- * To edit mocks, go to client/src/lib/mockProfiles.ts
  */
 
 export default function ProfilePage() {
   const [match, params] = useRoute("/:slug");
   const slug = params?.slug || "";
-  const profile = getProfile(slug);
+  
+  // Try to find profile in Mock Data OR in the Store (if it's the current user previewing)
+  const { currentUser } = useStore();
+  
+  // Logic: 
+  // 1. Check if slug matches current user (for preview)
+  // 2. Check if slug matches static mocks
+  const profile = (currentUser?.slug === slug) ? currentUser : getProfile(slug);
 
   useEffect(() => {
-    // Scroll to top on load
     window.scrollTo(0, 0);
   }, [slug]);
 
@@ -36,12 +40,12 @@ export default function ProfilePage() {
           <AlertCircle className="h-4 w-4" />
           <AlertTitle>Perfil não encontrado</AlertTitle>
           <AlertDescription>
-            O perfil "{slug}" não existe. Tente <b>/facundo-rodriguez</b> ou <b>/ana-contadora</b>.
+            O perfil "{slug}" não existe.
           </AlertDescription>
         </Alert>
         <div className="mt-4 flex gap-4">
-          <Button onClick={() => window.location.href = '/facundo-rodriguez'}>Ver Facundo</Button>
-          <Button variant="outline" onClick={() => window.location.href = '/ana-contadora'}>Ver Ana</Button>
+          <Button onClick={() => window.location.href = '/'}>Voltar ao Início</Button>
+          <Button variant="outline" onClick={() => window.location.href = '/facundo-rodriguez'}>Ver Exemplo (Facundo)</Button>
         </div>
       </div>
     );
@@ -83,7 +87,7 @@ export default function ProfilePage() {
 
         {/* Footer Credit */}
         <footer className="text-center text-xs text-muted-foreground pt-12 opacity-50">
-          <p>© 2024 {profile.name} • Powered by Replit Profile SaaS</p>
+          <p>© 2024 {profile.name} • Powered by ProPage</p>
         </footer>
 
       </main>
