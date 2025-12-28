@@ -79,9 +79,7 @@ export default function LandingPage() {
                   <span className="text-white/80">É fazer negócios.</span>
                 </h1>
                 
-                <p className="text-lg text-white/90 max-w-sm font-light leading-relaxed mb-10 drop-shadow-sm">
-                  Uma plataforma para profissionais que valorizam a estética e a funcionalidade. Crie seu mini-site em minutos.
-                </p>
+                <p className="text-lg text-white/90 max-w-sm font-light leading-relaxed mb-10 drop-shadow-sm">Uma plataforma para profissionais que querem transformar PRESENÇA EM NEGÓCIOS.</p>
 
                 <div className="flex gap-4">
                   <Link href="/builder">
