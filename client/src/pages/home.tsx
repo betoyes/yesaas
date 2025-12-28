@@ -1,119 +1,199 @@
 
 import { Switch, Route, Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Layout, Users, BarChart3, Globe } from "lucide-react";
-import saasHero from "@assets/generated_images/saas-hero.png"; // We will generate this next
+import { ArrowRight, Play, Search, User } from "lucide-react";
+import { Input } from "@/components/ui/input";
+
+// Import images (we'll replace with the new stock images once downloaded)
+import heroMain from "@assets/stock_images/happy_excited_woman__4597f652.jpg"; 
+import heroSecondary from "@assets/stock_images/young_woman_listenin_cd5e25f3.jpg"; 
+import podcastThumb from "@assets/stock_images/podcast_microphone_w_45c17fe1.jpg"; 
+import avatar1 from "@assets/stock_images/professional_man_wor_0ddd9f97.jpg";
+
+// Fallback images if stock tool hasn't finished or path is different (we'll update in next step)
+// For now, using what we have available or reliable placeholders if needed
+// But the plan is to rely on the assets imported after download.
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background font-sans">
-      {/* Navigation */}
-      <nav className="border-b border-border/40 backdrop-blur-md sticky top-0 z-50 bg-background/80">
-        <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-              <Globe className="text-primary-foreground h-5 w-5" />
+    <div className="min-h-screen bg-background font-sans text-foreground selection:bg-yellow-300 selection:text-black">
+      
+      {/* Navigation Bar - Rounded Pill Style */}
+      <div className="container mx-auto px-4 pt-6">
+        <nav className="flex items-center justify-between bg-white rounded-full px-6 py-4 shadow-sm border border-border/40">
+          <div className="flex items-center gap-8">
+            <Link href="/">
+              <span className="font-display font-bold text-xl tracking-tight cursor-pointer">ProPage</span>
+            </Link>
+            
+            <div className="hidden md:flex items-center gap-6 text-sm font-medium text-muted-foreground">
+              <Link href="/"><a className="text-foreground hover:text-primary transition-colors">Home</a></Link>
+              <Link href="/builder"><a className="hover:text-primary transition-colors">Funcionalidades</a></Link>
+              <Link href="/dashboard"><a className="hover:text-primary transition-colors">Exemplos</a></Link>
+              <Link href="#"><a className="hover:text-primary transition-colors">Preços</a></Link>
             </div>
-            <span className="font-display font-bold text-xl tracking-tight">ProPage</span>
           </div>
-          <div className="flex items-center gap-4">
-            <Link href="/login">
-              <Button variant="ghost">Entrar</Button>
-            </Link>
-            <Link href="/builder">
-              <Button>Criar meu Site</Button>
-            </Link>
-          </div>
-        </div>
-      </nav>
 
-      {/* Hero Section */}
-      <section className="relative pt-20 pb-32 overflow-hidden">
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/50 text-secondary-foreground text-sm font-medium mb-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-            </span>
-            Nova Integração com Google Agenda disponível
-          </div>
-          
-          <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight mb-6 max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-6 duration-700 delay-100">
-            Sua presença profissional <br />
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-primary via-purple-600 to-primary">simples e poderosa.</span>
-          </h1>
-          
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-200">
-            Transforme suas redes sociais em um negócio real. Crie uma página de perfil profissional, capture leads e agende clientes automaticamente.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-in fade-in slide-in-from-bottom-6 duration-700 delay-300">
-            <Link href="/builder">
-              <Button size="lg" className="h-14 px-8 text-lg rounded-full shadow-lg hover:shadow-primary/20 transition-all">
-                Começar Grátis <ArrowRight className="ml-2 h-5 w-5" />
+          <div className="flex items-center gap-4">
+            <div className="hidden md:flex relative w-64">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input 
+                placeholder="Search..." 
+                className="pl-9 rounded-full bg-secondary/30 border-none focus-visible:ring-1 focus-visible:ring-ring h-10" 
+              />
+            </div>
+            
+            <Link href="/login">
+              <Button variant="outline" className="rounded-full hidden sm:flex border-border/60">Contact Us</Button>
+            </Link>
+            
+            <Link href="/dashboard">
+              <Button size="icon" className="rounded-full h-10 w-10 bg-black text-white hover:bg-black/80">
+                <User className="h-5 w-5" />
               </Button>
             </Link>
-            <Button variant="outline" size="lg" className="h-14 px-8 text-lg rounded-full">
-              Ver Exemplo
-            </Button>
           </div>
-        </div>
+        </nav>
+      </div>
+
+      {/* Main Content Area - Bento Grid Style */}
+      <main className="container mx-auto px-4 py-6 space-y-6">
         
-        {/* Abstract Background Elements */}
-        <div className="absolute top-0 inset-x-0 h-full overflow-hidden -z-10 pointer-events-none">
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-          <div className="absolute top-1/3 right-1/4 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-3xl" />
-        </div>
-      </section>
+        {/* Top Row Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-auto lg:h-[600px]">
+          
+          {/* Main Hero Card (Large Yellow) */}
+          <div className="lg:col-span-8 bg-[#F5E02A] rounded-[40px] p-8 md:p-12 relative overflow-hidden flex flex-col justify-between group">
+            {/* Top Logos */}
+            <div className="flex gap-2 mb-8 relative z-10">
+              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center font-bold text-lg"></div>
+              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center font-bold text-lg">G</div>
+              <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center font-bold text-lg">X</div>
+            </div>
 
-      {/* Feature Grid */}
-      <section className="py-24 bg-secondary/30">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-background p-8 rounded-2xl shadow-sm border border-border/50 hover:border-primary/20 transition-colors">
-              <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-6">
-                <Layout className="h-6 w-6 text-primary" />
-              </div>
-              <h3 className="text-xl font-bold font-display mb-3">Página Profissional</h3>
-              <p className="text-muted-foreground">
-                Um mini-site otimizado para SEO que carrega instantaneamente. Mostre quem você é e o que faz com elegância.
+            {/* Hero Text */}
+            <div className="relative z-10 max-w-lg mt-auto">
+              <div className="w-12 h-1 bg-black mb-6" />
+              <p className="text-xs font-mono mb-4 uppercase tracking-wider opacity-80 max-w-[280px]">
+                Crie sua presença digital em minutos com design de alto impacto.
               </p>
+              
+              <h1 className="text-4xl md:text-6xl font-display font-bold leading-[0.95] tracking-tight mb-6">
+                Every day we <br />
+                discuss the most <br />
+                interesting things
+                <span className="inline-flex items-center justify-center ml-4 align-middle bg-white rounded-full px-3 py-1 gap-2 shadow-sm">
+                  <div className="w-2 h-2 bg-black rounded-full" />
+                  <div className="w-2 h-2 bg-black rounded-full opacity-30" />
+                </span>
+              </h1>
             </div>
-            
-            <div className="bg-background p-8 rounded-2xl shadow-sm border border-border/50 hover:border-primary/20 transition-colors">
-              <div className="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center mb-6">
-                <Users className="h-6 w-6 text-purple-600" />
-              </div>
-              <h3 className="text-xl font-bold font-display mb-3">Captura de Leads</h3>
-              <p className="text-muted-foreground">
-                Formulários inteligentes que capturam visitantes interessados e os enviam direto para o seu CRM integrado.
-              </p>
+
+            {/* Hero Image (Floating) */}
+            <div className="absolute right-[-10%] bottom-0 w-[80%] h-[90%] md:w-[60%] md:h-[100%] z-0 pointer-events-none transition-transform duration-700 group-hover:scale-105 origin-bottom-right">
+              <img 
+                src={heroMain} 
+                alt="Happy creator" 
+                className="w-full h-full object-contain object-bottom"
+              />
             </div>
-            
-            <div className="bg-background p-8 rounded-2xl shadow-sm border border-border/50 hover:border-primary/20 transition-colors">
-              <div className="w-12 h-12 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6">
-                <BarChart3 className="h-6 w-6 text-blue-600" />
+
+             {/* Floating Glass Player Card */}
+            <div className="absolute bottom-12 right-12 md:right-32 z-20 bg-white/20 backdrop-blur-md border border-white/30 p-4 rounded-2xl flex items-center gap-4 w-72 shadow-xl hover:bg-white/30 transition-colors cursor-pointer">
+              <div className="h-12 w-12 rounded-lg bg-black/10 overflow-hidden shrink-0">
+                 <img src={avatar1} className="w-full h-full object-cover" alt="" />
               </div>
-              <h3 className="text-xl font-bold font-display mb-3">Gestão Completa</h3>
-              <p className="text-muted-foreground">
-                Dashboard administrativo para ver estatísticas, gerenciar contatos e integrar com sua agenda.
-              </p>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-semibold truncate">Episode 60</p>
+                <div className="w-full bg-black/10 h-1 mt-2 rounded-full overflow-hidden">
+                  <div className="bg-black w-1/3 h-full rounded-full" />
+                </div>
+              </div>
+              <div className="flex gap-2">
+                 <Play className="h-4 w-4 fill-black text-black" />
+              </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Social Proof / Footer CTA */}
-      <section className="py-24 text-center">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-display font-bold mb-8">Pronto para profissionalizar sua carreira?</h2>
-          <Link href="/builder">
-            <Button size="lg" variant="default" className="rounded-full px-10">
-              Criar Conta Gratuita
-            </Button>
-          </Link>
+          {/* Right Column (Blue Card + Tags) */}
+          <div className="lg:col-span-4 flex flex-col gap-6">
+            
+            {/* Blue Image Card */}
+            <div className="flex-1 bg-[#6BC6D8] rounded-[40px] overflow-hidden relative group">
+              <img 
+                src={heroSecondary} 
+                alt="Lifestyle" 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+              />
+            </div>
+
+            {/* Info / Tags Card */}
+            <div className="bg-white rounded-[40px] p-8 shadow-sm border border-border/40">
+              <h3 className="font-bold text-xl mb-2">Keep It!</h3>
+              <p className="text-xs text-muted-foreground mb-6 leading-relaxed">
+                In publishing and graphic design, Lorem ipsum is a placeholder text commonly used.
+              </p>
+
+              <div className="space-y-3">
+                <p className="text-sm font-semibold">More themes</p>
+                <div className="flex flex-wrap gap-2">
+                  {['Culture', 'Music', 'Books', 'Movie', 'Celebrity', 'TV'].map(tag => (
+                    <span key={tag} className="px-3 py-1.5 bg-secondary rounded-full text-[10px] font-medium uppercase tracking-wide hover:bg-secondary/70 cursor-pointer transition-colors">
+                      ◆ {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
-      </section>
+
+        {/* Bottom Section (Podcast/Content List) */}
+        <div className="bg-[#F2F2F2] rounded-[40px] p-8 md:p-12">
+          <div className="flex flex-col md:flex-row items-end justify-between gap-8 mb-12">
+            <div className="max-w-md">
+              <h2 className="text-3xl md:text-4xl font-display font-bold mb-4">Listen our <br/> best podcast</h2>
+              <p className="text-xs text-muted-foreground leading-relaxed max-w-xs">
+                In publishing and graphic design, Lorem ipsum is a placeholder text commonly used to demonstrate the visual form.
+              </p>
+            </div>
+            
+            {/* Progress Bar / Divider */}
+            <div className="w-full md:w-1/2 h-[1px] bg-black/10 relative">
+               <div className="absolute right-0 top-1/2 -translate-y-1/2 text-[10px] font-mono text-muted-foreground bg-[#F2F2F2] pl-2">
+                 1/03
+               </div>
+               <div className="absolute left-0 top-1/2 -translate-y-1/2 h-[2px] w-1/3 bg-black" />
+            </div>
+          </div>
+
+          {/* Cards Row */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            {[
+              { ep: "Episode 60", time: "15 mins", img: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?w=400&h=400&fit=crop", color: "bg-blue-400" },
+              { ep: "Episode 50", time: "14 mins", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop", color: "bg-white" },
+              { ep: "Episode 70", time: "22 mins", img: "https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=400&h=400&fit=crop", color: "bg-white" }
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-4 group cursor-pointer">
+                <div className="flex-1">
+                   <h4 className="font-bold text-lg">{item.ep}</h4>
+                   <p className="text-xs text-muted-foreground">{item.time}</p>
+                   <Button size="icon" variant="ghost" className="rounded-full mt-2 h-8 w-8 border border-border/50 hover:bg-white hover:shadow-md transition-all">
+                     <Play className="h-3 w-3 fill-black" />
+                   </Button>
+                </div>
+                <div className={`w-24 h-24 md:w-32 md:h-32 rounded-[24px] overflow-hidden shadow-sm transition-transform duration-500 group-hover:scale-105 group-hover:-rotate-2 ${item.color}`}>
+                   <img src={item.img} className="w-full h-full object-cover mix-blend-multiply opacity-90" alt="" />
+                </div>
+              </div>
+            ))}
+
+          </div>
+        </div>
+
+      </main>
     </div>
   );
 }
